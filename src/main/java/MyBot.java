@@ -8,6 +8,10 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
 public class MyBot implements LongPollingSingleThreadUpdateConsumer{
     private TelegramClient telegramClient = new OkHttpTelegramClient("12345:YOUR_TOKEN");
 
+    public MyBot(String botToken) {
+        telegramClient = new OkHttpTelegramClient(botToken);
+    }
+
     @Override
     public void consume(Update update){
         // We check if the update has a massage and the massage has text
